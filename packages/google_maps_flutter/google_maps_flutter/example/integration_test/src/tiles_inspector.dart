@@ -26,7 +26,7 @@ void runTests() {
   GoogleMapsFlutterPlatform.instance.enableDebugInspection();
 
   final GoogleMapsInspectorPlatform inspector =
-      GoogleMapsInspectorPlatform.instance!;
+      GoogleMapsInspectorPlatform.instance;
 
   group('Tiles', () {
     testWidgets('set tileOverlay correctly', (WidgetTester tester) async {
@@ -66,12 +66,12 @@ void runTests() {
           (await inspector.getTileOverlayInfo(
             tileOverlay1.mapsId,
             mapId: mapId,
-          ))!;
+          ));
       final TileOverlay tileOverlayInfo2 =
           (await inspector.getTileOverlayInfo(
             tileOverlay2.mapsId,
             mapId: mapId,
-          ))!;
+          ));
 
       expect(tileOverlayInfo1.visible, isTrue);
       expect(tileOverlayInfo1.fadeIn, isTrue);
@@ -151,7 +151,7 @@ void runTests() {
           (await inspector.getTileOverlayInfo(
             tileOverlay1.mapsId,
             mapId: mapId,
-          ))!;
+          ));
       final TileOverlay? tileOverlayInfo2 = await inspector.getTileOverlayInfo(
         tileOverlay2.mapsId,
         mapId: mapId,
@@ -354,13 +354,13 @@ void runTests() {
 
       final int mapId = await mapIdCompleter.future;
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       if (inspector.supportsGettingHeatmapInfo()) {
         final Heatmap heatmapInfo1 =
-            (await inspector.getHeatmapInfo(heatmap1.mapsId, mapId: mapId))!;
+            (await inspector.getHeatmapInfo(heatmap1.mapsId, mapId: mapId));
         final Heatmap heatmapInfo2 =
-            (await inspector.getHeatmapInfo(heatmap2.mapsId, mapId: mapId))!;
+            (await inspector.getHeatmapInfo(heatmap2.mapsId, mapId: mapId));
 
         expectHeatmapEquals(heatmap1, heatmapInfo1);
         expectHeatmapEquals(heatmap2, heatmapInfo2);
@@ -388,7 +388,7 @@ void runTests() {
 
       final int mapId = await mapIdCompleter.future;
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       final Heatmap heatmap1New = heatmap1.copyWith(
         dataParam: heatmap1.data.sublist(5),
@@ -419,7 +419,7 @@ void runTests() {
 
       if (inspector.supportsGettingHeatmapInfo()) {
         final Heatmap heatmapInfo1 =
-            (await inspector.getHeatmapInfo(heatmap1.mapsId, mapId: mapId))!;
+            (await inspector.getHeatmapInfo(heatmap1.mapsId, mapId: mapId));
 
         expectHeatmapEquals(heatmap1New, heatmapInfo1);
       }
@@ -446,7 +446,7 @@ void runTests() {
 
       final int mapId = await mapIdCompleter.future;
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       await tester.pumpWidget(
         Directionality(
@@ -598,19 +598,19 @@ void runTests() {
 
       final int mapId = await mapIdCompleter.future;
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       if (inspector.supportsGettingGroundOverlayInfo()) {
         final GroundOverlay groundOverlayBoundsInfo1 =
             (await inspector.getGroundOverlayInfo(
               groundOverlayBounds1.mapsId,
               mapId: mapId,
-            ))!;
+            ));
         final GroundOverlay groundOverlayBoundsInfo2 =
             (await inspector.getGroundOverlayInfo(
               groundOverlayBounds2.mapsId,
               mapId: mapId,
-            ))!;
+            ));
 
         expectGroundOverlayEquals(
           groundOverlayBounds1,
@@ -627,7 +627,7 @@ void runTests() {
               (await inspector.getGroundOverlayInfo(
                 groundOverlayPosition1.mapsId,
                 mapId: mapId,
-              ))!;
+              ));
           expectGroundOverlayEquals(
             groundOverlayPosition1,
             groundOverlayPositionInfo1,
@@ -663,7 +663,7 @@ void runTests() {
 
       final int mapId = await mapIdCompleter.future;
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       final GroundOverlay groundOverlayBounds1New = groundOverlayBounds1
           .copyWith(
@@ -708,7 +708,7 @@ void runTests() {
             (await inspector.getGroundOverlayInfo(
               groundOverlayBounds1.mapsId,
               mapId: mapId,
-            ))!;
+            ));
 
         expectGroundOverlayEquals(
           groundOverlayBounds1New,
@@ -721,7 +721,7 @@ void runTests() {
               (await inspector.getGroundOverlayInfo(
                 groundOverlayPosition1.mapsId,
                 mapId: mapId,
-              ))!;
+              ));
 
           expectGroundOverlayEquals(
             groundOverlayPosition1New,
@@ -758,7 +758,7 @@ void runTests() {
 
       final int mapId = await mapIdCompleter.future;
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       await tester.pumpWidget(
         Directionality(

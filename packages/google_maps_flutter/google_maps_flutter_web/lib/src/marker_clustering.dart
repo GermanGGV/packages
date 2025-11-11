@@ -134,7 +134,7 @@ class ClusterManagersController extends GeometryController {
   ) {
     final LatLng position = gmLatLngToLatLng(markerClustererCluster.position);
     final LatLngBounds bounds = gmLatLngBoundsTolatLngBounds(
-      markerClustererCluster.bounds!,
+      markerClustererCluster.bounds,
     );
 
     final List<MarkerId> markerIds =

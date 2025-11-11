@@ -13,6 +13,7 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import '../../google_maps_flutter_platform_interface.dart';
 import '../types/utils/map_configuration_serialization.dart';
+import '../types/point_of_interest.dart';
 
 /// The interface that platform-specific implementations of `google_maps_flutter` must extend.
 ///
@@ -402,6 +403,11 @@ abstract class GoogleMapsFlutterPlatform extends PlatformInterface {
   /// A [GroundOverlay] has been tapped.
   Stream<GroundOverlayTapEvent> onGroundOverlayTap({required int mapId}) {
     throw UnimplementedError('onGroundOverlayTap() has not been implemented.');
+  }
+
+  /// A Point of Interest (POI) has been tapped.
+  Stream<PoiTapEvent> onPoiTap({required int mapId}) {
+    throw UnimplementedError('onPoiTap() has not been implemented.');
   }
 
   /// Dispose of whatever resources the `mapId` is holding on to.

@@ -218,6 +218,11 @@ class GoogleMapsFlutterAndroid extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<PoiTapEvent> onPoiTap({required int mapId}) {
+    return _events(mapId).whereType<PoiTapEvent>();
+  }
+
+  @override
   Stream<MapTapEvent> onTap({required int mapId}) {
     return _events(mapId).whereType<MapTapEvent>();
   }
@@ -833,13 +838,17 @@ class GoogleMapsFlutterAndroid extends GoogleMapsFlutterPlatform {
   ) {
     return PlatformGroundOverlay(
       groundOverlayId: groundOverlay.groundOverlayId.value,
-      anchor: groundOverlay.anchor != null
-          ? _platformPairFromOffset(groundOverlay.anchor!)
-          : null,
+      // Promote nullable public properties into locals so they can be
+      // non-nullably passed to helper conversion methods.
+      anchor: (() {
+        final Offset? _anchor = groundOverlay.anchor;
+        return _anchor == null ? null : _platformPairFromOffset(_anchor);
+      })(),
       image: platformBitmapFromBitmapDescriptor(groundOverlay.image),
-      position: groundOverlay.position != null
-          ? _platformLatLngFromLatLng(groundOverlay.position!)
-          : null,
+      position: (() {
+        final LatLng? _position = groundOverlay.position;
+        return _position == null ? null : _platformLatLngFromLatLng(_position);
+      })(),
       bounds: _platformLatLngBoundsFromLatLngBounds(groundOverlay.bounds),
       visible: groundOverlay.visible,
       zIndex: groundOverlay.zIndex,
@@ -956,9 +965,10 @@ class GoogleMapsFlutterAndroid extends GoogleMapsFlutterPlatform {
         return PlatformCameraUpdate(
           cameraUpdate: PlatformCameraUpdateZoomBy(
             amount: update.amount,
-            focus: update.focus == null
-                ? null
-                : _platformPairFromOffset(update.focus!),
+            focus: (() {
+              final Offset? _focus = update.focus;
+              return _focus == null ? null : _platformPairFromOffset(_focus);
+            })(),
           ),
         );
       case CameraUpdateType.zoomIn:
@@ -1016,12 +1026,11 @@ class GoogleMapsFlutterAndroid extends GoogleMapsFlutterPlatform {
       // Clients may still use this deprecated format, so it must be supported.
       // ignore: deprecated_member_use
       case final BytesBitmap bytes:
+        final Size? _size = bytes.size;
         return PlatformBitmap(
           bitmap: PlatformBitmapBytes(
             byteData: bytes.byteData,
-            size: (bytes.size == null)
-                ? null
-                : _platformPairFromSize(bytes.size!),
+            size: (_size == null) ? null : _platformPairFromSize(_size),
           ),
         );
       case final AssetBitmap asset:
@@ -1031,13 +1040,12 @@ class GoogleMapsFlutterAndroid extends GoogleMapsFlutterPlatform {
       // Clients may still use this deprecated format, so it must be supported.
       // ignore: deprecated_member_use
       case final AssetImageBitmap asset:
+        final Size? _assetSize = asset.size;
         return PlatformBitmap(
           bitmap: PlatformBitmapAssetImage(
             name: asset.name,
             scale: asset.scale,
-            size: (asset.size == null)
-                ? null
-                : _platformPairFromSize(asset.size!),
+            size: (_assetSize == null) ? null : _platformPairFromSize(_assetSize),
           ),
         );
       case final AssetMapBitmap asset:
@@ -1256,6 +1264,20 @@ class HostMapMessageHandler implements MapsCallbackApi {
   void onTap(PlatformLatLng position) {
     streamController.add(
       MapTapEvent(mapId, _latLngFromPlatformLatLng(position)),
+    );
+  }
+
+  @override
+  void onPoiTap(PlatformPointOfInterest poi) {
+    streamController.add(
+      PoiTapEvent(
+        mapId,
+        PointOfInterest(
+          placeId: poi.placeId,
+          name: poi.name,
+          position: _latLngFromPlatformLatLng(poi.position),
+        ),
+      ),
     );
   }
 }

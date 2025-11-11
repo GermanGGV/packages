@@ -65,7 +65,7 @@ gmaps.MapOptions _configurationAndStyleToGmapsOptions(
   final gmaps.MapOptions options = gmaps.MapOptions();
 
   if (configuration.mapType != null) {
-    options.mapTypeId = _gmapTypeIDForPluginType(configuration.mapType!);
+    options.mapTypeId = _gmapTypeIDForPluginType(configuration.mapType);
   }
 
   final MinMaxZoomPreference? zoomPreference =
@@ -104,7 +104,7 @@ gmaps.MapOptions _configurationAndStyleToGmapsOptions(
 
   if (configuration.webCameraControlPosition != null) {
     final gmaps.ControlPosition? controlPosition = _toControlPosition(
-      configuration.webCameraControlPosition!,
+      configuration.webCameraControlPosition,
     );
 
     if (controlPosition != null) {
@@ -796,8 +796,8 @@ gmaps.LatLng _pixelToLatLng(gmaps.Map map, int x, int y) {
   final gmaps.LatLng ne = bounds!.northEast;
   final gmaps.LatLng sw = bounds.southWest;
 
-  final gmaps.Point topRight = projection!.fromLatLngToPoint(ne)!;
-  final gmaps.Point bottomLeft = projection.fromLatLngToPoint(sw)!;
+  final gmaps.Point topRight = projection!.fromLatLngToPoint(ne);
+  final gmaps.Point bottomLeft = projection.fromLatLngToPoint(sw);
 
   final int scale = 1 << (zoom.toInt()); // 2 ^ zoom
 
@@ -806,7 +806,7 @@ gmaps.LatLng _pixelToLatLng(gmaps.Map map, int x, int y) {
     (y / scale) + topRight.y,
   );
 
-  return projection.fromPointToLatLng(point)!;
+  return projection.fromPointToLatLng(point);
 }
 
 /// Converts a [WebCameraControlPosition] to [gmaps.ControlPosition].

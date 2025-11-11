@@ -36,7 +36,7 @@ class GroundOverlaysController extends GeometryController {
     );
 
     final gmaps.LatLngBounds bounds = latLngBoundsToGmlatLngBounds(
-      groundOverlay.bounds!,
+      groundOverlay.bounds,
     );
 
     final gmaps.GroundOverlayOptions groundOverlayOptions =

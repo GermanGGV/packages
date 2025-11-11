@@ -262,7 +262,7 @@ class GoogleMapController {
       assert(event.latLng != null);
       if (!_streamController.isClosed) {
         _streamController.add(
-          MapTapEvent(_mapId, gmLatLngToLatLng(event.latLng!)),
+          MapTapEvent(_mapId, gmLatLngToLatLng(event.latLng)),
         );
       }
     });
@@ -272,7 +272,7 @@ class GoogleMapController {
       assert(event.latLng != null);
       if (!_streamController.isClosed) {
         _streamController.add(
-          MapLongPressEvent(_mapId, gmLatLngToLatLng(event.latLng!)),
+          MapLongPressEvent(_mapId, gmLatLngToLatLng(event.latLng)),
         );
       }
     });
@@ -419,7 +419,7 @@ class GoogleMapController {
     );
 
     _setOptions(newOptions);
-    _setTrafficLayer(_googleMap!, newConfiguration.trafficEnabled ?? false);
+    _setTrafficLayer(_googleMap, newConfiguration.trafficEnabled ?? false);
   }
 
   /// Updates the map options with a new list of [styles].
@@ -479,7 +479,7 @@ class GoogleMapController {
     );
 
     final gmaps.Point point = toScreenLocation(
-      _googleMap!,
+      _googleMap,
       _latLngToGmLatLng(latLng),
     );
 
@@ -494,7 +494,7 @@ class GoogleMapController {
     );
 
     final gmaps.LatLng latLng = _pixelToLatLng(
-      _googleMap!,
+      _googleMap,
       screenCoordinate.x,
       screenCoordinate.y,
     );
@@ -505,7 +505,7 @@ class GoogleMapController {
   Future<void> moveCamera(CameraUpdate cameraUpdate) async {
     assert(_googleMap != null, 'Cannot update the camera of a null map.');
 
-    return _applyCameraUpdate(_googleMap!, cameraUpdate);
+    return _applyCameraUpdate(_googleMap, cameraUpdate);
   }
 
   /// Returns the zoom level of the current viewport.

@@ -112,7 +112,7 @@ void main() {
 
       controller.addCircles(circles);
 
-      final gmaps.Circle circle = controller.circles.values.first.circle!;
+      final gmaps.Circle circle = controller.circles.values.first.circle;
 
       expect((circle.get('fillColor')! as JSString).toDart, '#fabada');
       expect(
@@ -235,7 +235,7 @@ void main() {
 
       controller.addPolygons(polygons);
 
-      final gmaps.Polygon polygon = controller.polygons.values.first.polygon!;
+      final gmaps.Polygon polygon = controller.polygons.values.first.polygon;
 
       expect((polygon.get('fillColor')! as JSString).toDart, '#fabada');
       expect(
@@ -431,7 +431,7 @@ void main() {
 
       controller.addPolylines(lines);
 
-      final gmaps.Polyline line = controller.lines.values.first.line!;
+      final gmaps.Polyline line = controller.lines.values.first.line;
 
       expect((line.get('strokeColor')! as JSString).toDart, '#fabada');
       expect(
@@ -595,7 +595,7 @@ void main() {
       controller.addHeatmaps(heatmaps);
 
       final visualization.HeatmapLayer heatmap =
-          controller.heatmaps.values.first.heatmap!;
+          controller.heatmaps.values.first.heatmap;
 
       expect(
         (heatmap.get('gradient')! as JSArray<JSString>).toDart.map(

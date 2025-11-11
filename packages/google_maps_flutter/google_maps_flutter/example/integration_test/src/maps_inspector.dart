@@ -39,7 +39,7 @@ void runTests() {
   GoogleMapsFlutterPlatform.instance.enableDebugInspection();
 
   final GoogleMapsInspectorPlatform inspector =
-      GoogleMapsInspectorPlatform.instance!;
+      GoogleMapsInspectorPlatform.instance;
 
   testWidgets('testCompassToggle', (WidgetTester tester) async {
     final Key key = GlobalKey();
@@ -616,7 +616,7 @@ void runTests() {
     final GoogleMapController controller = await controllerCompleter.future;
 
     final GoogleMapsInspectorPlatform inspector =
-        GoogleMapsInspectorPlatform.instance!;
+        GoogleMapsInspectorPlatform.instance;
 
     for (final ClusterManager cm in clusterManagers) {
       final List<Cluster> clusters = await inspector.getClusters(
@@ -660,7 +660,7 @@ void runTests() {
       final Completer<GoogleMapController> controllerCompleter =
           Completer<GoogleMapController>();
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       /// Completer to track when the camera has come to rest.
       Completer<void>? cameraIdleCompleter;
@@ -697,7 +697,7 @@ void runTests() {
       cameraIdleCompleter = Completer<void>();
 
       final CameraUpdate cameraUpdate = _getCameraUpdateForType(
-        _cameraUpdateTypeVariants.currentValue!,
+        _cameraUpdateTypeVariants.currentValue,
       );
       await controller.animateCamera(cameraUpdate);
 
@@ -713,7 +713,7 @@ void runTests() {
         );
 
         await _checkCameraUpdateByType(
-          _cameraUpdateTypeVariants.currentValue!,
+          _cameraUpdateTypeVariants.currentValue,
           beforeFinishedPosition,
           null,
           controller,
@@ -732,7 +732,7 @@ void runTests() {
         final CameraPosition afterFinishedPosition = await inspector
             .getCameraPosition(mapId: controller.mapId);
         await _checkCameraUpdateByType(
-          _cameraUpdateTypeVariants.currentValue!,
+          _cameraUpdateTypeVariants.currentValue,
           afterFinishedPosition,
           beforeFinishedPosition,
           controller,
@@ -765,7 +765,7 @@ void runTests() {
       final Completer<GoogleMapController> controllerCompleter =
           Completer<GoogleMapController>();
       final GoogleMapsInspectorPlatform inspector =
-          GoogleMapsInspectorPlatform.instance!;
+          GoogleMapsInspectorPlatform.instance;
 
       /// Completer to track when the camera has come to rest.
       Completer<void>? cameraIdleCompleter;
@@ -821,7 +821,7 @@ void runTests() {
 
       // First phase with shorter animation duration.
       final CameraUpdate cameraUpdateShort = _getCameraUpdateForType(
-        _cameraUpdateTypeVariants.currentValue!,
+        _cameraUpdateTypeVariants.currentValue,
       );
       await controller.animateCamera(
         cameraUpdateShort,
@@ -855,7 +855,7 @@ void runTests() {
 
       // Second phase with longer animation duration.
       final CameraUpdate cameraUpdateLong = _getCameraUpdateForType(
-        _cameraUpdateTypeVariants.currentValue!,
+        _cameraUpdateTypeVariants.currentValue,
       );
       await controller.animateCamera(
         cameraUpdateLong,
@@ -874,7 +874,7 @@ void runTests() {
         );
 
         await _checkCameraUpdateByType(
-          _cameraUpdateTypeVariants.currentValue!,
+          _cameraUpdateTypeVariants.currentValue,
           beforeFinishedPosition,
           null,
           controller,
@@ -900,7 +900,7 @@ void runTests() {
         final CameraPosition afterFinishedPosition = await inspector
             .getCameraPosition(mapId: controller.mapId);
         await _checkCameraUpdateByType(
-          _cameraUpdateTypeVariants.currentValue!,
+          _cameraUpdateTypeVariants.currentValue,
           afterFinishedPosition,
           beforeFinishedPosition,
           controller,

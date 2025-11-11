@@ -17,7 +17,7 @@ void main() {
   GoogleMapsFlutterPlatform.instance.enableDebugInspection();
   final GoogleMapsFlutterPlatform plugin = GoogleMapsFlutterPlatform.instance;
   final GoogleMapsInspectorPlatform inspector =
-      GoogleMapsInspectorPlatform.instance!;
+      GoogleMapsInspectorPlatform.instance;
 
   const LatLng mapCenter = LatLng(20, 20);
   const CameraPosition initialCameraPosition = CameraPosition(

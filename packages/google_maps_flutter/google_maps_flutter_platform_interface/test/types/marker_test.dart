@@ -104,14 +104,14 @@ void main() {
           BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueCyan);
       const double testAlphaParam = 0.12345;
       const Offset testAnchorParam = Offset(100, 100);
-      final bool testConsumeTapEventsParam = !marker.consumeTapEvents;
-      final bool testDraggableParam = !marker.draggable;
-      final bool testFlatParam = !marker.flat;
+      const bool testConsumeTapEventsParam = !marker.consumeTapEvents;
+      const bool testDraggableParam = !marker.draggable;
+      const bool testFlatParam = !marker.flat;
       final BitmapDescriptor testIconParam = testDescriptor;
       const InfoWindow testInfoWindowParam = InfoWindow(title: 'Test');
       const LatLng testPositionParam = LatLng(100, 100);
       const double testRotationParam = 100;
-      final bool testVisibleParam = !marker.visible;
+      const bool testVisibleParam = !marker.visible;
       const double testZIndexParam = 100;
       const ClusterManagerId testClusterManagerIdParam = ClusterManagerId(
         'DEF123',

@@ -196,6 +196,11 @@ class GoogleMapsFlutterIOS extends GoogleMapsFlutterPlatform {
   }
 
   @override
+  Stream<PoiTapEvent> onPoiTap({required int mapId}) {
+    return _events(mapId).whereType<PoiTapEvent>();
+  }
+
+  @override
   Stream<MapTapEvent> onTap({required int mapId}) {
     return _events(mapId).whereType<MapTapEvent>();
   }
@@ -705,15 +710,15 @@ class GoogleMapsFlutterIOS extends GoogleMapsFlutterPlatform {
   ) {
     return PlatformGroundOverlay(
       groundOverlayId: groundOverlay.groundOverlayId.value,
-      anchor:
-          groundOverlay.anchor != null
-              ? _platformPointFromOffset(groundOverlay.anchor!)
-              : null,
+      anchor: (() {
+        final Offset? _anchor = groundOverlay.anchor;
+        return _anchor == null ? null : _platformPointFromOffset(_anchor);
+      })(),
       image: platformBitmapFromBitmapDescriptor(groundOverlay.image),
-      position:
-          groundOverlay.position != null
-              ? _platformLatLngFromLatLng(groundOverlay.position!)
-              : null,
+      position: (() {
+        final LatLng? _position = groundOverlay.position;
+        return _position == null ? null : _platformLatLngFromLatLng(_position);
+      })(),
       bounds: _platformLatLngBoundsFromLatLngBounds(groundOverlay.bounds),
       visible: groundOverlay.visible,
       zIndex: groundOverlay.zIndex,
@@ -1075,6 +1080,20 @@ class HostMapMessageHandler implements MapsCallbackApi {
         mapId,
         _latLngFromPlatformLatLng(position),
         MarkerId(markerId),
+      ),
+    );
+  }
+
+  @override
+  void onPoiTap(PlatformPointOfInterest poi) {
+    streamController.add(
+      PoiTapEvent(
+        mapId,
+        PointOfInterest(
+          placeId: poi.placeId,
+          name: poi.name,
+          position: _latLngFromPlatformLatLng(poi.position),
+        ),
       ),
     );
   }

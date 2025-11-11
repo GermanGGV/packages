@@ -230,8 +230,8 @@ void main() {
       final String assetUrl = icon!.url;
       expect(assetUrl, startsWith('assets'));
 
-      final gmaps.Size size = icon.size!;
-      final gmaps.Size scaledSize = icon.scaledSize!;
+      final gmaps.Size size = icon.size;
+      final gmaps.Size scaledSize = icon.scaledSize;
 
       // asset size is 48x48 physical pixels
       expect(size.width, 48);
@@ -260,8 +260,8 @@ void main() {
       final String assetUrl = icon!.url;
       expect(assetUrl, startsWith('assets'));
 
-      final gmaps.Size size = icon.size!;
-      final gmaps.Size scaledSize = icon.scaledSize!;
+      final gmaps.Size size = icon.size;
+      final gmaps.Size scaledSize = icon.scaledSize;
 
       // Asset size is 48x48 physical pixels, and with pixel ratio 2.0 it
       // should be drawn with size 24x24 logical pixels.
@@ -295,8 +295,8 @@ void main() {
       final String assetUrl = icon!.url;
       expect(assetUrl, startsWith('assets'));
 
-      final gmaps.Size size = icon.size!;
-      final gmaps.Size scaledSize = icon.scaledSize!;
+      final gmaps.Size size = icon.size;
+      final gmaps.Size scaledSize = icon.scaledSize;
 
       // Asset size is 48x48 physical pixels,
       // and scaled to requested 64x64 size.
@@ -367,8 +367,8 @@ void main() {
             'Bytes from the Icon blob must match bytes used to create Marker',
       );
 
-      final gmaps.Size size = icon.size!;
-      final gmaps.Size scaledSize = icon.scaledSize!;
+      final gmaps.Size size = icon.size;
+      final gmaps.Size scaledSize = icon.scaledSize;
 
       // Icon size is 16x16 pixels, this should be automatically read from the
       // bitmap and set to the icon size scaled to 8x8 using the
@@ -398,8 +398,8 @@ void main() {
           controller.markers[const MarkerId('1')]?.marker?.icon as gmaps.Icon?;
       expect(icon, isNotNull);
 
-      final gmaps.Size size = icon!.size!;
-      final gmaps.Size scaledSize = icon.scaledSize!;
+      final gmaps.Size size = icon!.size;
+      final gmaps.Size scaledSize = icon.scaledSize;
 
       // Icon size is 16x16 pixels, this should be automatically read from the
       // bitmap and set to the icon size and should not be changed as
@@ -429,8 +429,8 @@ void main() {
           controller.markers[const MarkerId('1')]?.marker?.icon as gmaps.Icon?;
       expect(icon, isNotNull);
 
-      final gmaps.Size size = icon!.size!;
-      final gmaps.Size scaledSize = icon.scaledSize!;
+      final gmaps.Size size = icon!.size;
+      final gmaps.Size scaledSize = icon.scaledSize;
 
       expect(size.width, 20);
       expect(size.height, 30);

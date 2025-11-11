@@ -66,7 +66,7 @@ class MarkersController extends GeometryController {
     gmMarker.set('markerId', marker.markerId.value.toJS);
 
     if (marker.clusterManagerId != null) {
-      _clusterManagersController.addItem(marker.clusterManagerId!, gmMarker);
+      _clusterManagersController.addItem(marker.clusterManagerId, gmMarker);
     } else {
       gmMarker.map = googleMap;
     }
@@ -132,7 +132,7 @@ class MarkersController extends GeometryController {
     final MarkerController? markerController = _markerIdToController[markerId];
     if (markerController?.clusterManagerId != null) {
       _clusterManagersController.removeItem(
-        markerController!.clusterManagerId!,
+        markerController!.clusterManagerId,
         markerController.marker,
       );
     }

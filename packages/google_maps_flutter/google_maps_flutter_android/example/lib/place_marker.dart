@@ -153,7 +153,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   void _changePosition(MarkerId markerId) {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final LatLng current = marker.position;
     final Offset offset = Offset(
       center.latitude - current.latitude,
@@ -170,7 +170,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   void _changeAnchor(MarkerId markerId) {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final Offset currentAnchor = marker.anchor;
     final Offset newAnchor = Offset(1.0 - currentAnchor.dy, currentAnchor.dx);
     setState(() {
@@ -179,7 +179,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   Future<void> _changeInfoAnchor(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final Offset currentAnchor = marker.infoWindow.anchor;
     final Offset newAnchor = Offset(1.0 - currentAnchor.dy, currentAnchor.dx);
     setState(() {
@@ -190,21 +190,21 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   Future<void> _toggleDraggable(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     setState(() {
       markers[markerId] = marker.copyWith(draggableParam: !marker.draggable);
     });
   }
 
   Future<void> _toggleFlat(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     setState(() {
       markers[markerId] = marker.copyWith(flatParam: !marker.flat);
     });
   }
 
   Future<void> _changeInfo(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final String newSnippet = '${marker.infoWindow.snippet!}*';
     setState(() {
       markers[markerId] = marker.copyWith(
@@ -214,7 +214,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   Future<void> _changeAlpha(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final double current = marker.alpha;
     setState(() {
       markers[markerId] = marker.copyWith(
@@ -224,7 +224,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   Future<void> _changeRotation(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final double current = marker.rotation;
     setState(() {
       markers[markerId] = marker.copyWith(
@@ -234,14 +234,14 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   Future<void> _toggleVisible(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     setState(() {
       markers[markerId] = marker.copyWith(visibleParam: !marker.visible);
     });
   }
 
   Future<void> _changeZIndex(MarkerId markerId) async {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     final int current = marker.zIndexInt;
     setState(() {
       markers[markerId] = marker.copyWith(
@@ -251,7 +251,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
   }
 
   void _setMarkerIcon(MarkerId markerId, BitmapDescriptor assetIcon) {
-    final Marker marker = markers[markerId]!;
+    final Marker marker = markers[markerId];
     setState(() {
       markers[markerId] = marker.copyWith(iconParam: assetIcon);
     });

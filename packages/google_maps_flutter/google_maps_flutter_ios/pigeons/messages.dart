@@ -157,6 +157,19 @@ class PlatformCluster {
   final List<String> markerIds;
 }
 
+/// Pigeon representation of a Point of Interest (POI).
+class PlatformPointOfInterest {
+  PlatformPointOfInterest({
+    required this.placeId,
+    required this.name,
+    required this.position,
+  });
+
+  final String placeId;
+  final String name;
+  final PlatformLatLng position;
+}
+
 /// Pigeon equivalent of the ClusterManager class.
 class PlatformClusterManager {
   PlatformClusterManager({required this.identifier});
@@ -768,6 +781,10 @@ abstract class MapsCallbackApi {
   /// Called when a ground overlay is tapped.
   @ObjCSelector('didTapGroundOverlayWithIdentifier:')
   void onGroundOverlayTap(String groundOverlayId);
+
+  /// Called when a Point of Interest (POI) is tapped.
+  @ObjCSelector('didTapPOI:')
+  void onPoiTap(PlatformPointOfInterest poi);
 
   /// Called to get data for a map tile.
   @async

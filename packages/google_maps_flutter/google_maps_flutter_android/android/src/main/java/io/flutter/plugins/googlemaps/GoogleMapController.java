@@ -34,6 +34,7 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.model.Circle;
 import com.google.android.gms.maps.model.GroundOverlay;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.PointOfInterest;
 import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.android.gms.maps.model.MapStyleOptions;
 import com.google.android.gms.maps.model.Marker;
@@ -319,6 +320,18 @@ class GoogleMapController
   }
 
   @Override
+  public void onPoiClick(@NonNull PointOfInterest poi) {
+    // Build the Pigeon PlatformPointOfInterest and send it to Dart via the generated callback.
+    Messages.PlatformPointOfInterest pigeonPoi =
+        new Messages.PlatformPointOfInterest.Builder()
+            .setPlaceId(poi.placeId)
+            .setName(poi.name)
+            .setPosition(Convert.latLngToPigeon(poi.latLng))
+            .build();
+    flutterApi.onPoiTap(pigeonPoi, new NoOpVoidResult());
+  }
+
+  @Override
   public void onCameraMoveStarted(int reason) {
     flutterApi.onCameraMoveStarted(new NoOpVoidResult());
   }
@@ -413,6 +426,7 @@ class GoogleMapController
     googleMap.setOnPolygonClickListener(listener);
     googleMap.setOnPolylineClickListener(listener);
     googleMap.setOnCircleClickListener(listener);
+    googleMap.setOnPoiClickListener(listener);
     googleMap.setOnMapClickListener(listener);
     googleMap.setOnMapLongClickListener(listener);
     googleMap.setOnGroundOverlayClickListener(listener);
